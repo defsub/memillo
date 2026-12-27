@@ -1,0 +1,19 @@
+-- Changes the server may not have yet, in the order they were made; in parts, as in kept.
+CREATE TABLE queue (
+    n INTEGER NOT NULL,
+    part INTEGER NOT NULL,
+    json TEXT NOT NULL,
+    PRIMARY KEY (n, part)
+);
+
+all:
+SELECT n, json FROM queue ORDER BY n, part;
+
+put:
+INSERT INTO queue (n, part, json) VALUES (?, ?, ?);
+
+delete:
+DELETE FROM queue WHERE n = ?;
+
+deleteAll:
+DELETE FROM queue;

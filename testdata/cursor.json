@@ -1,0 +1,11 @@
+[
+  ["a\nb|c\nd", "x\na\nb|c\nd\ny"],
+  ["a|", "a|b"],
+  ["a\n|", "x\na\n|"],
+  ["a\nbc|\nd", "x\na\nbz|c\nd"],
+  ["a\nb\na|\nc", "x\na\nb\na|\nc"],
+  ["|", "|abc"],
+  ["abc|", "|"],
+  ["a\nb|", "z|"],
+  ["a\n\n|\nb", "x\na\n\n|\nb\ny"]
+]

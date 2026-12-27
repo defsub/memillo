@@ -1,0 +1,12 @@
+[
+  {"after": "", "before": "", "position": "i000i"},
+  {"after": "i000i", "before": "", "position": "i001i"},
+  {"after": "i00zi", "before": "", "position": "i010i"},
+  {"after": "zzzzi", "before": "", "position": "zzzzr"},
+  {"after": "", "before": "i000i", "position": "9"},
+  {"after": "i000i", "before": "i001i", "position": "i000r"},
+  {"after": "a", "before": "b", "position": "ai"},
+  {"after": "az", "before": "b", "position": "azi"},
+  {"after": "", "before": "01", "position": "00i"},
+  {"after": "b", "before": "a", "position": "b001i"}
+]

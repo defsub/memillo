@@ -1,0 +1,14 @@
+-- Single things by name: epoch, rev, account, settings.
+CREATE TABLE value (
+    name TEXT NOT NULL PRIMARY KEY,
+    value TEXT NOT NULL
+);
+
+get:
+SELECT value FROM value WHERE name = ?;
+
+put:
+INSERT OR REPLACE INTO value (name, value) VALUES (?, ?);
+
+delete:
+DELETE FROM value WHERE name = ?;

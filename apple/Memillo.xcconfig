@@ -1,0 +1,2 @@
+// Your team, to sign with. Not in git: see "The Apple apps" in README.md.
+#include? "Signing.xcconfig"

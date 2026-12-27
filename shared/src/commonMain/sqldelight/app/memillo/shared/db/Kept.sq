@@ -1,0 +1,27 @@
+-- The server's rows, as the JSON it sent. A long one is in several parts, as Android
+-- can't read more than 2 MB of a row.
+CREATE TABLE kept (
+    kind TEXT NOT NULL,
+    id TEXT NOT NULL,
+    part INTEGER NOT NULL,
+    note TEXT NOT NULL,
+    json TEXT NOT NULL,
+    PRIMARY KEY (kind, id, part)
+);
+
+CREATE INDEX kept_note ON kept (note);
+
+all:
+SELECT kind, id, json FROM kept ORDER BY kind, id, part;
+
+put:
+INSERT INTO kept (kind, id, part, note, json) VALUES (?, ?, ?, ?, ?);
+
+delete:
+DELETE FROM kept WHERE kind = ? AND id = ?;
+
+deleteNote:
+DELETE FROM kept WHERE note = ?;
+
+deleteAll:
+DELETE FROM kept;

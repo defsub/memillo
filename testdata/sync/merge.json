@@ -1,0 +1,14 @@
+[
+  {"name": "only the other changed", "base": "a\nb", "ours": "a\nb", "theirs": "a\nc", "merged": "a\nc"},
+  {"name": "only ours changed", "base": "a\nb", "ours": "x\nb", "theirs": "a\nb", "merged": "x\nb"},
+  {"name": "the same edit twice", "base": "a", "ours": "b", "theirs": "b", "merged": "b"},
+  {"name": "different lines", "base": "a\nb\nc", "ours": "A\nb\nc", "theirs": "a\nb\nC", "merged": "A\nb\nC"},
+  {"name": "neighboring lines", "base": "a\nb", "ours": "A\nb", "theirs": "a\nB", "merged": "A\nB"},
+  {"name": "both add at the end", "base": "a", "ours": "a\nx", "theirs": "a\ny", "merged": "a\nx\ny"},
+  {"name": "both add the same line, then differ", "base": "a", "ours": "a\nx\ny", "theirs": "a\nx\nz", "merged": "a\nx\ny\nz"},
+  {"name": "one adds, one deletes elsewhere", "base": "a\nb\nc", "ours": "a\nb", "theirs": "z\na\nb\nc", "merged": "z\na\nb"},
+  {"name": "the same line, differently", "base": "a\nb\nc", "ours": "a\nX\nc", "theirs": "a\nY\nc", "merged": null},
+  {"name": "edited here, deleted there", "base": "a\nb\nc", "ours": "a\nc", "theirs": "a\nB\nc", "merged": null},
+  {"name": "added inside a deleted part", "base": "a\nb\nc\nd", "ours": "a\nd", "theirs": "a\nb\nx\nc\nd", "merged": null},
+  {"name": "from nothing", "base": "", "ours": "a", "theirs": "b", "merged": null}
+]

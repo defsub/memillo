@@ -1,0 +1,17 @@
+.DS_Store
+/build/
+/server/memillo
+*.db
+*.db-shm
+*.db-wal
+.claude/settings.local.json
+.gradle/
+.kotlin/
+.idea/
+build/
+local.properties
+# Written by xcodegen from apple/project.yml.
+/apple/*.xcodeproj/
+/apple/Generated/
+/apple/build/
+/apple/Signing.xcconfig
