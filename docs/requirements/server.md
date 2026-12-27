@@ -13,7 +13,7 @@
 | SERVER-9 | Webhooks | Later |
 | SERVER-10 | End-to-end encryption | Not planned (see [the plan](../../PLAN.md)) |
 
-**On the server:** Done: SERVER-1 to 7. SERVER-8 comes in phase 7.
+**On the server:** Done: SERVER-1 to 7. Of SERVER-8, the systemd service (`server/memillo.service`); the packages come in phase 7.
 
 **In the core:** Signs in with a password and two-factor code or by approving on another device, and lists and ends devices.
 

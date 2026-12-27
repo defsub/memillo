@@ -41,6 +41,29 @@ They are on the same disk, so copy them elsewhere too. `./memillo backup FILE` m
 To go back to one, stop the server, delete `memillo.db-wal` and `memillo.db-shm` if they are there, copy the backup over
 `memillo.db`, and start the server. The apps notice, and send again what they haven't sent.
 
+### With systemd
+
+On Linux, [`server/memillo.service`](server/memillo.service) runs it as its own user, starts it again if it fails or hangs, and
+keeps everything in `/var/lib/memillo`. To build for Linux on another system, set `GOOS=linux` and `GOARCH`. In `server/`:
+
+```
+sudo useradd --system --home-dir /var/lib/memillo --shell /usr/sbin/nologin memillo
+sudo install memillo /usr/bin/
+sudo install -m 644 memillo.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now memillo
+```
+
+Settings go in `/var/lib/memillo/memillo.json`; restart it after a change. Run other commands in that folder, as that user:
+
+```
+cd /var/lib/memillo
+sudo -u memillo memillo user add yourname
+```
+
+`journalctl -u memillo` shows its log. To update, install the new `memillo` and `sudo systemctl restart memillo`. The service
+can't write to `/usr`, `/etc` or home folders, so a `backup_dir` has to be elsewhere, where the user `memillo` may write.
+
 ## The Apple apps
 
 They need a Mac with Xcode, `brew install xcodegen openjdk@17`, iOS 18 or macOS 15, and a server they can reach. The project

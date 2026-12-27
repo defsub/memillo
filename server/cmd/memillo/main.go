@@ -12,6 +12,7 @@ import (
 	"flag"
 	"fmt"
 	"io/fs"
+	"log"
 	"log/slog"
 	"net"
 	"net/http"
@@ -30,6 +31,7 @@ import (
 	"memillo.app/server/internal/importer"
 	"memillo.app/server/internal/store"
 	"memillo.app/server/internal/syncer"
+	"memillo.app/server/internal/systemd"
 	"memillo.app/server/internal/web"
 )
 
@@ -109,6 +111,9 @@ func run() error {
 func serve(c config) error {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
+	if systemd.Running() {
+		log.SetFlags(0) // the journal has the time
+	}
 	s, err := store.Open(c.Database)
 	if err != nil {
 		return err
@@ -145,11 +150,14 @@ func serve(c config) error {
 	slog.Info("listening", "address", l.Addr().String(), "database", c.Database)
 	failed := make(chan error, 1)
 	go func() { failed <- server.Serve(l) }()
+	systemd.Notify(systemd.Ready)
+	go systemd.Watchdog(ctx)
 	select {
 	case err := <-failed:
 		return err
 	case <-ctx.Done():
 	}
+	systemd.Notify(systemd.Stopping)
 	slog.Info("stopping")
 	last, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()

@@ -34,6 +34,7 @@ Multiplatform core. `PLAN.md` has the phases and where things stand; `docs/requi
 | `auth` | Accounts, devices' tokens, sign-in by password, code and TOTP |
 | `importer`, `backup` | Keep and Joplin in, zip out; the nightly copy |
 | `web` | The web page: plain JavaScript modules in `static/`, no build. `store.js` is its side of sync |
+| `systemd` | Tells systemd that the server is ready and alive; `server/memillo.service` is the unit |
 | `api` | HTTP. `random_test.go` is the test that matters most |
 
 ## Commands
