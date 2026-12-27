@@ -11,12 +11,12 @@ pid=
 trap 'test -z "$pid" || { kill $pid; wait $pid; } 2>/dev/null; rm -rf "$dir"' EXIT
 trap 'exit 0' INT TERM
 
-go build -o "$dir/memillo" ./cmd/memillo
+go build -o "$dir/memillo-server" ./cmd/memillo-server
 printf '{"listen": "127.0.0.1:%s", "database": "%s/memillo.db"}' "$port" "$dir" > "$dir/memillo.json"
-run() { "$dir/memillo" -config "$dir/memillo.json" "$@"; }
+run() { "$dir/memillo-server" -config "$dir/memillo.json" "$@"; }
 echo password | run user add ana
 echo password | run user add ben
-"$dir/memillo" -config "$dir/memillo.json" serve &
+"$dir/memillo-server" -config "$dir/memillo.json" serve &
 pid=$!
 until curl -sf "$url/health" >/dev/null; do kill -0 $pid; sleep 0.1; done
 

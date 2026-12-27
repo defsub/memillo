@@ -4,5 +4,7 @@
 package app.memillo.shared
 
 import io.ktor.client.engine.HttpClientEngine
+import io.ktor.client.engine.cio.CIO
 
-actual fun realEngine(): HttpClientEngine = error("The Linux app's requests go through Qt; see docs/decisions/002-the-core.md")
+/** Only for the tests, and only over HTTP: the app's requests go through Qt; see docs/decisions/002-the-core.md. */
+actual fun realEngine(): HttpClientEngine = CIO.create()

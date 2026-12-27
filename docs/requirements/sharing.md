@@ -16,3 +16,7 @@
 **In the core:** SHARE-1 to 4.
 
 **On iPhone, iPad and Mac:** Done: SHARE-1 to 4.
+
+**On Android:** Done: SHARE-1 to 4.
+
+**On Linux:** Done: SHARE-1 to 4.

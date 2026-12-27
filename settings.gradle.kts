@@ -15,4 +15,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "memillo"
-include(":shared")
+include(":shared", ":android")

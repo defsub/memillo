@@ -1,6 +1,6 @@
 .DS_Store
 /build/
-/server/memillo
+/server/memillo-server
 *.db
 *.db-shm
 *.db-wal
@@ -15,3 +15,6 @@ local.properties
 /apple/Generated/
 /apple/build/
 /apple/Signing.xcconfig
+# The Android release key.
+/key.properties
+*.jks

@@ -13,8 +13,12 @@
 | SERVER-9 | Webhooks | Later |
 | SERVER-10 | End-to-end encryption | Not planned (see [the plan](../../PLAN.md)) |
 
-**On the server:** Done: SERVER-1 to 7. Of SERVER-8, the systemd service (`server/memillo.service`); the packages come in phase 7.
+**On the server:** Done: SERVER-1 to 7. Of SERVER-8, the Debian package (`tools/server-deb.sh`) with its systemd service; the Docker image comes in phase 7.
 
 **In the core:** Signs in with a password and two-factor code or by approving on another device, and lists and ends devices.
 
 **On iPhone, iPad and Mac:** Done: SERVER-3 and 5, signing in with a two-factor code too. Setting that up, and tokens, are on the web page.
+
+**On Android:** Done: SERVER-3 and 5, signing in with a two-factor code too.
+
+**On Linux:** Done: SERVER-3 and 5, signing in with a two-factor code too.

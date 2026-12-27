@@ -1,6 +1,6 @@
 # Memillo
 
-Shopping lists, notes and to-dos on your own server: a Go server, a SwiftUI app, and later Android and Linux, on a Kotlin
+Shopping lists, notes and to-dos on your own server: a Go server, and apps for Apple, Android and Linux on a Kotlin
 Multiplatform core. `PLAN.md` has the phases and where things stand; `docs/requirements/` what it must do;
 `docs/design/` how sync and the API work; `docs/decisions/` why.
 
@@ -26,6 +26,25 @@ Multiplatform core. `PLAN.md` has the phases and where things stand; `docs/requi
 | `Shared/Handoff.swift` | Files between the app and its extensions. The app uses them only through `Handoff.Desk`: they can block |
 | `Share/`, `Widget/` | The extensions; they don't have the core |
 
+`android/` is the Compose app ([decision 004](docs/decisions/004-the-android-app.md)); its Kotlin is in `app.memillo.android`.
+
+| In `android/` | What |
+|---|---|
+| `MemilloApp.kt`, `ui/AppModel.kt` | The one core of the process; what's open, and what the screens do with it |
+| `ui/Fields.kt` | Text boxes that save as you type and take in merges |
+| `AddActivity.kt`, `AddTile.kt`, `ListWidget.kt` | The form for sharing and adding, the tile, the widget |
+| `Alarms.kt`, `Background.kt` | Reminders; syncing while the app is closed |
+
+`linux/` is the Kirigami app in C++ ([decision 005](docs/decisions/005-the-linux-app.md)).
+
+| In `linux/` | What |
+|---|---|
+| `core/memillo.h` | The core's C functions, and every name they take. `shared/src/linuxMain` is the other side: change both |
+| `src/Core.cpp`, `Network.cpp`, `Keys.cpp` | The core for Qt; its requests; the wallet |
+| `src/AppModel.cpp`, `RowsModel.cpp` | What the pages show and call; lists that move their rows |
+| `src/qml/` | The pages. `Commands.qml` has every action and its keys, `Panels.qml` the dialogs |
+| `tests/` | The core from outside, the pages from the keyboard, and what the library exports |
+
 | Package in `server/internal/` | What |
 |---|---|
 | `store` | The database and its migrations |
@@ -46,8 +65,9 @@ go test ./...                                  # about 20 seconds
 go test ./internal/web                         # the page's JavaScript too, but only on a Mac
 go test -short ./...                           # fewer random runs
 go test -race -run 'InParallel|LongPoll' ./internal/api   # after touching anything concurrent
-GOOS=linux GOARCH=amd64 go build ./cmd/memillo # no cgo, so this works anywhere
+GOOS=linux GOARCH=amd64 go build ./cmd/memillo-server # no cgo, so this works anywhere
 ../tools/demo.sh                               # a throwaway server with sample notes
+../tools/server-deb.sh                         # its Debian package, memillo-server, in build/
 ```
 
 The core, from the top; on the Mac with `JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home`:
@@ -56,7 +76,18 @@ The core, from the top; on the Mac with `JAVA_HOME=/opt/homebrew/opt/openjdk@17/
 ./gradlew :shared:jvmTest                      # quick; RealServerTest does nothing without a server
 tools/test-core.sh                             # with a throwaway server; takes other test tasks:
 tools/test-core.sh :shared:macosArm64Test :shared:iosSimulatorArm64Test
+tools/test-core.sh :shared:linuxX64Test        # on Linux
 ./gradlew :shared:compileTestKotlinLinuxX64    # all that a Mac can do for Linux
+```
+
+Android and Linux are built on Linux, with `JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64`, and `sdk.dir` in `local.properties`:
+
+```
+./gradlew :android:assembleDebug :android:lintDebug
+cmake -S linux -B build/linux -G Ninja -DCMAKE_BUILD_TYPE=Debug
+cmake --build build/linux
+(cd build/linux && ctest -j3 --output-on-failure)    # a minute; MEMILLO_PICTURES=folder keeps pictures of the pages
+MEMILLO_PROFILE=try build/linux/bin/memillo          # apart from the user's own
 ```
 
 The Apple app, in `apple/`; run `xcodegen` again after adding a file or changing `project.yml`:

@@ -4,9 +4,9 @@ Shopping lists, notes and to-dos on your own server: a Go server with SQLite and
 native apps for Android, iPhone, iPad, Mac and Linux on a Kotlin Multiplatform core. What it must do is in
 [docs/requirements](docs/requirements/README.md).
 
-Status, 26 December 2026: phases 1 to 3, the server, its web UI and the core, are built, and so is phase 5, the iPhone, iPad and
-Mac app. Still to do in those: try the import with your real Keep and Joplin exports, run the core's tests on Linux, and
-put signed builds on your devices. Next is phase 4, Android.
+Status, 27 December 2026: phases 1 to 6, the server, its web UI, the core and all the apps, are built. Still to do in those: try
+the import with your real Keep and Joplin exports, put signed builds on your devices, use the Android app for a week's
+shopping, and install the Debian package on a clean system. Then comes phase 7, the release.
 
 ## Name
 
@@ -49,7 +49,7 @@ The first four are the ones worth a second look.
 ## Layout
 
 ```
-server/            Go module: cmd/memillo, internal/{store,syncer,merge,position,auth,api,importer,backup,web}
+server/            Go module: cmd/memillo-server, internal/{store,syncer,merge,position,auth,api,importer,backup,web}
 shared/            :shared, the core
 android/           :android
 apple/             SwiftUI, project from XcodeGen; a share extension and a widget
@@ -91,16 +91,18 @@ Each ends with something that runs.
    the same and no text lost.
 2. **Web UI and import. Built**, not yet tried with real notes. Lists, notes, labels, search, trash, sharing, `/link`; Keep and Joplin import,
    export, backups (each with a new `epoch`, see docs/design/sync.md). *Done when:* your real notes are in it and you can use it from a browser each day.
-3. **Core. Built.** Its tests, with the random one against the real server, pass on the JVM, macOS and the iOS
-   simulator. For Linux it's only compiled: there was no Linux machine. Database, queue, sync, lists, Markdown blocks,
+3. **Core. Done.** Its tests, with the random one against the real server, pass on the JVM, macOS, the iOS
+   simulator and Linux. Database, queue, sync, lists, Markdown blocks,
    sign-in. *Done when:* its tests pass on the JVM, Apple and Linux, and it passes the random test against the real server.
-4. **Android.** The core's Android target, then everything in 1.0, with share, widget, tile and reminders. *Done when:* a week's shopping is done
+4. **Android. Built**, and tried in the emulator; in use on a phone since 27 December 2026. Everything in 1.0, with share, widget, tile and
+   reminders ([decision 004](docs/decisions/004-the-android-app.md)). *Done when:* a week's shopping is done
    with it, including airplane mode in the store.
 5. **iPhone, iPad and Mac. Built**, and tried in the simulators and, unsigned, on the Mac; not yet on real devices, which needs your
    team (see the README). One SwiftUI app; share extension, widget, reminders, the Mac's menus and
    keyboard ([decision 003](docs/decisions/003-the-apple-apps.md)). *Done when:* signed builds run on your devices.
-6. **Linux.** The KDE app and its Debian package. *Done when:* it runs from a clean install.
-7. **Release 1.0.** Icon, website, server package and Docker image, the F-Droid and apt repositories, Apple's
+6. **Linux. Built**, and tested without a screen; not yet used on a desktop, nor installed on a clean system. The KDE app and its
+   Debian package ([decision 005](docs/decisions/005-the-linux-app.md)). *Done when:* it runs from a clean install.
+7. **Release 1.0.** Icon, website, the server's Docker image, the F-Droid and apt repositories, Apple's
    stores or notarized downloads. From here every database change needs a migration.
 8. **Later.** The Later rows in the requirements, pictures first.
 
@@ -123,6 +125,8 @@ Each ends with something that runs.
 - **Core:** `commonTest` on the JVM, macOS, the iOS simulator and Linux, with Ktor's `MockEngine`; `tools/test-core.sh` also runs it
   against a throwaway server, four phones at random on a bad connection.
 - **Apple apps:** no tests of their own; tried by hand in the simulators and on the Mac, with the throwaway server.
+- **Android app:** no tests of its own; tried in the emulator with the throwaway server, and Android's lint.
+- **Linux app:** `ctest` tests its side of the core, and its pages from the keyboard, against a throwaway server.
 - **Together:** `tools/` starts a throwaway server with made-up notes. Never test against your real one.
 - **Machines:** the Mac builds the server, core and Apple apps. Android and KDE are built and tested on Linux,
   as with the other projects.

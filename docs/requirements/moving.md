@@ -15,3 +15,7 @@
   its text stays the note's text. Encrypted notes are listed, not imported.
 
 **On iPhone, iPad and Mac:** On the web page; the settings have a link to it.
+
+**On Android:** On the web page; the settings have a link to it.
+
+**On Linux:** On the web page; the settings have a link to it.

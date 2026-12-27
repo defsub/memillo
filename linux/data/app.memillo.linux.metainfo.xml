@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>app.memillo.linux</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>AGPL-3.0-or-later</project_license>
+  <name>Memillo</name>
+  <summary>Notes and lists, on your own server</summary>
+  <description>
+    <p>Memillo keeps shopping lists, notes and to-dos on a server of your own, the same on all your devices.</p>
+    <ul>
+      <li>Lists with sections, due dates and what was on them before</li>
+      <li>Notes in Markdown, with earlier versions</li>
+      <li>Shared with others on the server; what two people write at once is merged</li>
+      <li>Reminders, labels, colors and search</li>
+      <li>Everything can be done from the keyboard</li>
+      <li>Works offline, and sends the changes later</li>
+    </ul>
+    <p>It needs a Memillo server.</p>
+  </description>
+  <launchable type="desktop-id">app.memillo.linux.desktop</launchable>
+  <url type="homepage">https://memillo.app/</url>
+  <developer id="app.memillo">
+    <name>defsub</name>
+  </developer>
+  <provides>
+    <binary>memillo</binary>
+  </provides>
+  <categories>
+    <category>Office</category>
+  </categories>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <content_rating type="oars-1.1"/>
+</component>

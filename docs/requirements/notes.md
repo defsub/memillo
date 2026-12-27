@@ -17,3 +17,7 @@
 **In the core:** NOTE-1, 2, 4 and 5: saving while typing, blocks to draw, checkboxes, lists from notes and back, versions. The formatting bar (NOTE-3) is up to the apps.
 
 **On iPhone, iPad and Mac:** Done: NOTE-1 to 5.
+
+**On Android:** Done: NOTE-1 to 5.
+
+**On Linux:** Done: NOTE-1 to 5.

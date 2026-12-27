@@ -25,3 +25,7 @@ Shopping and to-do lists; the most used part, so the first to get right.
 
 **On iPhone, iPad and Mac:** Done: LIST-1 to 9. On the Mac only the box checks an item, as a click elsewhere selects its row; in the shopping view
 the whole row does.
+
+**On Android:** Done: LIST-1 to 9.
+
+**On Linux:** Done: LIST-1 to 9. As on the Mac, only the box checks an item, or the space bar; in the shopping view the whole row does. That view doesn’t keep the screen on.

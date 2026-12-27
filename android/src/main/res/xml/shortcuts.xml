@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:icon="@drawable/ic_shortcut_add"
+        android:shortcutId="add"
+        android:shortcutLongLabel="@string/quick_add_long"
+        android:shortcutShortLabel="@string/quick_add">
+        <intent
+            android:action="app.memillo.ADD"
+            android:targetClass="app.memillo.android.AddActivity"
+            android:targetPackage="@string/package_name" />
+    </shortcut>
+</shortcuts>

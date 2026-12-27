@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Memillo
+GenericName=Notes and Lists
+Comment=Shopping lists, notes and to-dos on your own server
+Exec=memillo
+Icon=app.memillo.linux
+Terminal=false
+Categories=Qt;KDE;Office;
+Keywords=notes;lists;shopping;groceries;todo;tasks;reminders;markdown;
+StartupNotify=true
+SingleMainWindow=true

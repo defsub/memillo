@@ -19,3 +19,7 @@ Labels, not notebooks: Joplin's notebooks import as labels, and a nested one as 
 **In the core:** ORG-1 to 6, search in memory.
 
 **On iPhone, iPad and Mac:** Done: ORG-1 to 6.
+
+**On Android:** Done: ORG-1 to 6.
+
+**On Linux:** Done: ORG-1 to 6.

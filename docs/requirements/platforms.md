@@ -13,3 +13,7 @@
 
 **On iPhone, iPad and Mac:** Done: APP-1, 2, 3 (iPhone and iPad), 5 (Mac), 6 and 8. On the Mac, APP-2 is built but untried: it needs a
 signed build ([decision 003](../decisions/003-the-apple-apps.md)).
+
+**On Android:** Done: APP-1 to 4 and 8 ([decision 004](../decisions/004-the-android-app.md)).
+
+**On Linux:** Done: APP-1, 5, 6 and 8 ([decision 005](../decisions/005-the-linux-app.md)).

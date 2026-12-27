@@ -18,3 +18,7 @@ won't ring.
 **In the core:** Says which reminders are next and due, and does Done and Snooze; the apps schedule and show them.
 
 **On iPhone, iPad and Mac:** Done: REMIND-1 to 3. iOS decides how often the app may refresh in the background, so one set elsewhere can come late.
+
+**On Android:** Done: REMIND-1 to 3. Without the permission for exact alarms, or in a sleeping phone's background syncs, one can come late.
+
+**On Linux:** Done: REMIND-1 to 3, while Memillo runs. The settings can have it start in the background at sign-in; otherwise those that were missed show when it's opened.

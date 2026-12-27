@@ -1,0 +1,11 @@
+[Global]
+IconName=app.memillo.linux
+Name=Memillo
+Comment=Notes and lists
+DesktopEntry=app.memillo.linux
+
+[Event/reminder]
+Name=Reminder
+Comment=The time of a reminder has come
+Action=Popup|Sound
+Sound=message-new-instant

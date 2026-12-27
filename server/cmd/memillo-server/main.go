@@ -1,7 +1,7 @@
 // Copyright 2026 defsub
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// Memillo is a server for notes and lists.
+// Memillo-server is a server for notes and lists.
 package main
 
 import (
@@ -35,7 +35,7 @@ import (
 	"memillo.app/server/internal/web"
 )
 
-const usage = `Usage: memillo [-config FILE] COMMAND
+const usage = `Usage: memillo-server [-config FILE] COMMAND
 
   serve               run the server
   import NAME FILE    add the notes in a Google Takeout or Joplin (JEX) file, for a user
@@ -57,7 +57,7 @@ type config struct {
 
 func main() {
 	if err := run(); err != nil {
-		fmt.Fprintln(os.Stderr, "memillo:", err)
+		fmt.Fprintln(os.Stderr, "memillo-server:", err)
 		os.Exit(1)
 	}
 }

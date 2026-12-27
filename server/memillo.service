@@ -3,7 +3,7 @@ Description=Memillo server
 After=network.target
 
 [Service]
-ExecStart=/usr/bin/memillo serve
+ExecStart=/usr/bin/memillo-server serve
 User=memillo
 
 # Holds memillo.db, backups/ and, if there is one, memillo.json.

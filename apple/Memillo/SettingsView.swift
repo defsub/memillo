@@ -16,7 +16,7 @@ struct SettingsView: View {
         Form {
             Section("Look") {
                 Picker("Theme", selection: Binding { model.settings.theme } set: { theme in model.change { $0.doCopy(theme: theme, grid: $0.grid, hideChecked: $0.hideChecked) } }) {
-                    Text("As the system").tag(Theme.system)
+                    Text("System").tag(Theme.system)
                     Text("Light").tag(Theme.light)
                     Text("Dark").tag(Theme.dark)
                 }

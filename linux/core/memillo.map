@@ -1,0 +1,2 @@
+/* What is seen from outside: the functions in memillo.h. */
+{ global: memillo_*; local: *; };

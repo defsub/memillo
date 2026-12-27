@@ -17,3 +17,7 @@
 **In the core:** SYNC-1 to 7; the apps show the number of unsent changes, and ask before signing out.
 
 **On iPhone, iPad and Mac:** Done: SYNC-1 to 7.
+
+**On Android:** Done: SYNC-1 to 7.
+
+**On Linux:** Done: SYNC-1 to 7; F5 checks, instead of pulling down.
