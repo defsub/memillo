@@ -255,18 +255,13 @@ private struct ItemRow: View {
         let large = model.shopping
         let alarm = model.core?.reminders.of(state: state, note: item.note, item: item.id)
         HStack(spacing: 6) {
-            #if os(macOS)
-            // Elsewhere in the row a click selects it, and a drag moves it.
-            if large { checkButton { row(alarm, large) } } else {
-                HStack(alignment: .firstTextBaseline, spacing: 10) {
-                    checkButton { box }
-                    words(alarm)
-                }
-                .padding(.vertical, 3)
+            // Only the box checks it, so that a stray tap doesn't. On the Mac a click elsewhere selects the row, and a drag moves it.
+            HStack(alignment: .firstTextBaseline, spacing: large ? 16 : 10) {
+                checkButton
+                words(alarm)
             }
-            #else
-            checkButton { row(alarm, large) }
-            #endif
+            .font(large ? .title2 : .body)
+            .padding(.vertical, large ? 10 : 3)
             if !off && !large {
                 Button { model.panel = .item(item.id) } label: { Image(systemName: "ellipsis").foregroundStyle(.secondary).frame(width: 30, height: 28).contentShape(.rect) }
                     .buttonStyle(.borderless)
@@ -309,19 +304,11 @@ private struct ItemRow: View {
         if let alarm { AlarmChip(time: alarm.time) }
     }
 
-    private func row(_ alarm: Reminder?, _ large: Bool) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: large ? 16 : 10) {
-            box
-            words(alarm)
-        }
-        .font(large ? .title2 : .body)
-        .padding(.vertical, large ? 10 : 3)
-        .contentShape(.rect)
-    }
-
-    private func checkButton(@ViewBuilder _ label: () -> some View) -> some View {
-        Button { model.check(item) } label: { label() }
+    private var checkButton: some View {
+        // It reaches a little past the box, but takes no more room.
+        Button { model.check(item) } label: { box.padding(10).contentShape(.rect) }
             .buttonStyle(.plain)
+            .padding(-10)
             .disabled(off)
             .accessibilityLabel(item.text)
             .accessibilityValue(item.checked ? "Checked" : "Not checked")

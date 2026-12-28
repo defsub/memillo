@@ -179,10 +179,11 @@ li .chip { margin-left: 6px; }
 .row .drag { cursor: grab; touch-action: none; }
 .row .drag svg { stroke-width: 2.6; }
 .row.moving { opacity: .4; }
-.tick { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; border: 0; background: none; text-align: left; padding: 8px 6px; white-space: normal; }
+.tick { flex: none; align-self: stretch; display: flex; align-items: center; border: 0; background: none; padding: 8px 10px 8px 6px; }
+.said { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; padding: 8px 6px 8px 0; }
 .tick:hover:not(:disabled) { background: none; }
 .tick:disabled { opacity: 1; }
-.tick .words { flex: 1; min-width: 50%; overflow-wrap: anywhere; white-space: pre-line; }
+.said .words { flex: 1; min-width: 50%; overflow-wrap: anywhere; white-space: pre-line; }
 .box { width: 20px; height: 20px; border: 1.8px solid var(--quiet); border-radius: 5px; line-height: 0; flex: none; }
 .box svg { width: 100%; height: 100%; stroke-width: 3; opacity: 0; color: var(--on-accent); }
 [aria-checked=true] .box { background: var(--accent); border-color: var(--accent); }
@@ -198,7 +199,8 @@ li .chip { margin-left: 6px; }
 .drop.sub { margin-left: 30px; }
 
 .shopping :is(.drag, .title, .markdown, .format, .text, .foot, .head .icon, .row > .icon) { display: none; }
-.shopping .tick { font-size: 1.3rem; padding: 15px 8px; gap: 4px 16px; }
+.shopping .tick { padding: 15px 16px 15px 8px; }
+.shopping .said { font-size: 1.3rem; padding: 15px 8px 15px 0; gap: 4px 16px; }
 .shopping .box { width: 30px; height: 30px; border-radius: 7px; }
 .shopping .row { border-bottom: 1px solid var(--edge, var(--line)); border-radius: 0; }
 .shopping .row.done { padding-left: 0; }

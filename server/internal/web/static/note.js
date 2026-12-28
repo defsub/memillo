@@ -542,8 +542,10 @@ class List {
         type: 'button', class: 'icon drag', title: 'Drag, or use the arrow keys', 'aria-label': `Move ${i.text}`, 'data-key': 'd' + i.id,
         onpointerdown: (e) => this.drag(e, i), onkeydown: (e) => this.dragKey(e, i),
       }, icon('drag')),
-      h('button', { type: 'button', class: 'tick', role: 'checkbox', 'aria-checked': String(i.checked), disabled: off, 'data-key': 'c' + i.id, onclick: () => this.check(i) },
-        h('span', { class: 'box' }, icon('check')), h('span', { class: 'words' }, i.text), i.due && due(i.due), alarm && h('span', { class: 'chip' }, icon('bell'), when(alarm.time))),
+      h('button', { type: 'button', class: 'tick', role: 'checkbox', 'aria-checked': String(i.checked), 'aria-label': i.text, disabled: off, 'data-key': 'c' + i.id, onclick: () => this.check(i) },
+        h('span', { class: 'box' }, icon('check'))),
+      // Beside the button, so that a stray tap on it checks nothing.
+      h('div', { class: 'said' }, h('span', { class: 'words' }, i.text), i.due && due(i.due), alarm && h('span', { class: 'chip' }, icon('bell'), when(alarm.time))),
       !off && iconButton('more', `Edit ${i.text}`, () => this.edit(i), { 'data-key': 'm' + i.id }));
   }
 

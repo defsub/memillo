@@ -7,7 +7,7 @@ import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import app.memillo
 
-/** An item of a list. The box checks it; in the shopping view, all of the row does. */
+/** An item of a list. Only the box checks it; in the shopping view, a click close to it does too. */
 Item {
     id: root
 
@@ -35,7 +35,7 @@ Item {
         Accessible.checked: !!root.row.checked
         onClicked: {
             root.view.currentIndex = root.index
-            if (root.large && !root.off)
+            if (root.large && !root.off && cell.pressX < cell.leftPadding + words.x)
                 root.window.check(root.row)
             else
                 root.view.forceActiveFocus()
@@ -62,6 +62,7 @@ Item {
                 }
             }
             ColumnLayout {
+                id: words
                 Layout.fillWidth: true
                 spacing: 0
 

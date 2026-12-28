@@ -308,6 +308,56 @@ private Q_SLOTS:
         key(Qt::Key_Escape);
     }
 
+    void onlyTheBoxChecks()
+    {
+        QStringList things;
+        for (int i = 10; i < 50; ++i) {
+            things << u"Thing %1"_s.arg(i);
+        }
+        m_model->run(u"addLines"_s, {{u"note"_s, m_model->noteId()}, {u"text"_s, things.join(u'\n')}});
+        QTRY_VERIFY(lines().contains(u"Thing 49"_s));
+        key(Qt::Key_G, Qt::ControlModifier | Qt::ShiftModifier);
+        QVERIFY(m_window->property("shopping").toBool());
+        QTest::qWait(300);
+        QTRY_VERIFY(saying(u"Thing 10"_s));
+        QQuickItem *list = saying(u"Thing 10"_s);
+        while (list && !list->inherits("QQuickListView")) {
+            list = list->parentItem();
+        }
+        QVERIFY(list);
+        list->setProperty("contentY", saying(u"Thing 20"_s)->mapToItem(list->property("contentItem").value<QQuickItem *>(), QPointF(0, 5)).y());
+        QTest::qWait(500);
+        const auto top = [&](const QString &text) { return saying(text)->mapToItem(list, QPointF()).y(); };
+        const double first = top(u"Thing 20"_s);
+        const double second = top(u"Thing 21"_s);
+        QVERIFY(first < 0 && second > 0);
+
+        click(u"Thing 23"_s);
+        QTest::qWait(300);
+        QVERIFY(lines().contains(u"Thing 23"_s));
+        // The others stay where they are, or close the gap; but a row that's partly hidden may come into view.
+        const auto check = [&](const QString &text, double x) {
+            QTest::mouseClick(m_window, Qt::LeftButton, {}, saying(text)->mapToScene({x, saying(text)->height() - 8}).toPoint());
+        };
+        check(u"Thing 20"_s, 5);
+        QTRY_VERIFY(lines(true).contains(u"Thing 20"_s));
+        QTest::qWait(500);
+        QVERIFY(qAbs(top(u"Thing 21"_s) - first) < 10);
+        check(u"Thing 22"_s, 5);
+        QTRY_VERIFY(lines(true).contains(u"Thing 22"_s));
+        QTest::qWait(500);
+        QVERIFY(qAbs(top(u"Thing 21"_s) - first) < 10);
+        QVERIFY(qAbs(top(u"Thing 23"_s) - second) < 10);
+
+        key(Qt::Key_Escape);
+        for (const auto &row : m_model->lines()->rows()) {
+            if (things.contains(row["text"_L1].toString())) {
+                m_model->run(u"deleteItem"_s, {{u"item"_s, row["key"_L1]}});
+            }
+        }
+        QTRY_VERIFY(!lines().contains(u"Thing 49"_s));
+    }
+
     void aReminderRings()
     {
         QSignalSpy rang(m_model, &AppModel::rang);

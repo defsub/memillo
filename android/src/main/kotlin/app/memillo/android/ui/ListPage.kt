@@ -6,11 +6,14 @@ package app.memillo.android.ui
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -48,6 +51,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -68,6 +72,7 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -124,6 +129,15 @@ fun ListPage(model: AppModel, core: Core, state: State, note: Note) {
         // Between two that are under another, it's under that too; and one that was, stays so if it can.
         if (at >= 0) core.lists.move(line.id, at, next?.sub == true || line.sub && now.getOrNull(at - 1) is Line.Entry)
         dragged = null
+    }
+
+    // The column keeps its topmost row in sight, wherever that goes. One that's checked or unchecked goes alone.
+    val checked = remember(contents) { contents.checked.mapTo(HashSet()) { it.id } }
+    val before = remember(note.id) { arrayOf<Set<String>>(checked) }
+    SideEffect {
+        val top = scroll.layoutInfo.visibleItemsInfo.firstOrNull()?.key
+        if ((top in checked) != (top in before[0])) scroll.requestScrollToItem(scroll.firstVisibleItemIndex, scroll.firstVisibleItemScrollOffset)
+        before[0] = checked
     }
 
     LazyColumn(Modifier.fillMaxSize().imePadding(), scroll, PaddingValues(bottom = 80.dp)) {
@@ -253,19 +267,25 @@ private fun ItemRow(model: AppModel, core: Core, state: State, item: Item, sub: 
     val up = stringResource(R.string.move_up)
     val down = stringResource(R.string.move_down)
     Row(
-        // A tap anywhere checks it; a longer one picks it up.
-        drag.fillMaxWidth().toggleable(item.checked, !off, Role.Checkbox) { model.check(item) }
-            .semantics {
-                if (!off && !item.checked) customActions = listOf(
-                    CustomAccessibilityAction(up) { core.lists.nudge(item.id, false).let { true } },
-                    CustomAccessibilityAction(down) { core.lists.nudge(item.id, true).let { true } },
-                )
-            }
-            .padding(start = if (sub) 44.dp else 16.dp, end = 4.dp),
+        // A long press anywhere picks it up; only a tap at the box checks it, so that a stray one doesn't.
+        drag.fillMaxWidth().height(IntrinsicSize.Min).padding(start = if (sub) 28.dp else 0.dp, end = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(if (item.checked) Icons.Filled.CheckBox else Icons.Outlined.CheckBoxOutlineBlank, null, tint = if (item.checked) colors.primary else colors.onSurfaceVariant)
-        Column(Modifier.weight(1f).padding(start = 12.dp, top = if (large) 16.dp else 12.dp, bottom = if (large) 16.dp else 12.dp)) {
+        Box(
+            Modifier.width(56.dp).fillMaxHeight().toggleable(item.checked, !off, Role.Checkbox) { model.check(item) }
+                .semantics {
+                    contentDescription = item.text
+                    if (!off && !item.checked) customActions = listOf(
+                        CustomAccessibilityAction(up) { core.lists.nudge(item.id, false).let { true } },
+                        CustomAccessibilityAction(down) { core.lists.nudge(item.id, true).let { true } },
+                    )
+                }
+                .padding(start = 16.dp),
+            Alignment.CenterStart,
+        ) {
+            Icon(if (item.checked) Icons.Filled.CheckBox else Icons.Outlined.CheckBoxOutlineBlank, null, tint = if (item.checked) colors.primary else colors.onSurfaceVariant)
+        }
+        Column(Modifier.weight(1f).padding(top = if (large) 16.dp else 12.dp, bottom = if (large) 16.dp else 12.dp)) {
             Text(
                 item.text, color = if (item.checked) colors.onSurfaceVariant else colors.onSurface,
                 style = if (large) MaterialTheme.typography.titleLarge else MaterialTheme.typography.bodyLarge,
